@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Annkk.Nails — маникюр в Орде</title>
+  <!-- Шрифты и иконки -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --primary: #d4a5a5;
+      --primary-light: #f5e3e3;
+      --secondary: #b28b8b;
+      --dark: #3e2c2c;
+      --text: #4a3b3b;
+      --bg-light: #fdf8f7;
+      --white: #ffffff;
+      --shadow: 0 15px 30px -10px rgba(0, 0, 0, 0.05);
+      --border-radius: 24px;
+      --transition: all 0.3s ease;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text);
+      line-height: 1.5;
+      scroll-behavior: smooth;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      color: var(--dark);
+      letter-spacing: -0.02em;
+    }
+
+    h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      position: relative;
+    }
+
+    h2:after {
+      content: '';
+      display: block;
+      width: 70px;
+      height: 3px;
+      background: var(--primary);
+      margin: 0.8rem auto 0;
+      border-radius: 5px;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Шапка */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 0;
+      border-bottom: 1px solid rgba(180, 130, 130, 0.15);
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--dark);
+      letter-spacing: 1px;
+    }
+
+    .logo span {
+      color: var(--primary);
+      font-size: 2.2rem;
+    }
+
+    .nav {
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav a {
+      text-decoration: none;
+      color: var(--dark);
+      font-weight: 500;
+      font-size: 1rem;
+      transition: var(--transition);
+      border-bottom: 2px solid transparent;
+      padding-bottom: 4px;
+    }
+
+    .nav a:hover {
+      color: var(--primary);
+      border-bottom-color: var(--primary);
+    }
+
+    .burger {
+      display: none;
+      font-size: 1.8rem;
+      background: none;
+      border: none;
+      color: var(--dark);
+      cursor: pointer;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 40px;
+      padding: 60px 0;
+    }
+
+    .hero-content {
+      flex: 1 1 400px;
+    }
+
+    .hero-content h1 {
+      font-size: 3.3rem;
+      line-height: 1.2;
+      margin-bottom: 20px;
+    }
+
+    .hero-content h1 i {
+      color: var(--primary);
+      font-style: normal;
+    }
+
+    .hero-content p {
+      font-size: 1.2rem;
+      margin-bottom: 30px;
+      color: var(--secondary);
+      font-weight: 400;
+    }
+
+    .hero-image {
+      flex: 1 1 400px;
+      border-radius: var(--border-radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: linear-gradient(145deg, #f3dad8, #fcf1ef);
+      min-height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: white;
+      padding: 14px 36px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1.1rem;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(212, 165, 165, 0.3);
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .btn:hover {
+      background: var(--secondary);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(178, 139, 139, 0.3);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      box-shadow: none;
+      margin-left: 15px;
+    }
+
+    .btn-outline:hover {
+      background: var(--primary-light);
+      color: var(--dark);
+      border-color: var(--primary);
+    }
+
+    /* Услуги */
+    .services {
+      padding: 70px 0;
+      background-color: var(--white);
+      border-radius: 60px 60px 0 0;
+      margin-top: 20px;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      margin-top: 30px;
+      justify-content: center;
+    }
+
+    .service-card {
+      background: var(--bg-light);
+      padding: 35px 20px 30px;
+      border-radius: 30px;
+      text-align: center;
+      box-shadow: var(--shadow);
+      transition: var(--transition);
+      border: 1px solid rgba(212, 165, 165, 0.1);
+    }
+
+    .service-card:hover {
+      transform: translateY(-8px);
+      background: white;
+      box-shadow: 0 25px 35px -12px rgba(180, 130, 130, 0.2);
+    }
+
+    .service-icon {
+      font-size: 3rem;
+      color: var(--primary);
+      margin-bottom: 20px;
+    }
+
+    .service-card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+    }
+
+    .price {
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--dark);
+      margin: 20px 0 10px;
+    }
+
+    .price small {
+      font-size: 1rem;
+      font-weight: 400;
+      color: var(--secondary);
+    }
+
+    .service-desc {
+      color: #6f5e5e;
+      font-size: 0.95rem;
+    }
+
+    /* О мастере */
+    .about {
+      padding: 70px 0;
+    }
+
+    .about-wrapper {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      align-items: center;
+    }
+
+    .about-img {
+      flex: 1 1 300px;
+      border-radius: 40% 60% 30% 70% / 50% 40% 60% 50%;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      background: #eeddda;
+      min-height: 350px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .about-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .about-text {
+      flex: 1 1 400px;
+    }
+
+    .about-text h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+    }
+
+    .about-text p {
+      margin-bottom: 20px;
+      font-size: 1.05rem;
+    }
+
+    .signature {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      color: var(--primary);
+      margin-top: 15px;
+    }
+
+    /* Галерея */
+    .gallery {
+      padding: 50px 0 80px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+
+    .gallery-item {
+      border-radius: 30px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      aspect-ratio: 1 / 1;
+      background: #ecd9d7;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .gallery-item:hover {
+      transform: scale(1.02);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Контакты */
+    .contact {
+      padding: 70px 0;
+      background: var(--white);
+      border-radius: 60px 60px 0 0;
+    }
+
+    .contact-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 40px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+
+    .contact-info {
+      flex: 1 1 300px;
+      max-width: 600px;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 25px;
+      font-size: 1.1rem;
+    }
+
+    .contact-item i {
+      width: 45px;
+      height: 45px;
+      background: var(--primary-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.3rem;
+      margin-right: 18px;
+    }
+
+    .social-links {
+      margin-top: 35px;
+      display: flex;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      width: 45px;
+      height: 45px;
+      background: var(--bg-light);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--primary);
+      font-size: 1.4rem;
+      transition: var(--transition);
+      text-decoration: none;
+    }
+
+    .social-links a:hover {
+      background: var(--primary);
+      color: white;
+      transform: translateY(-3px);
+    }
+
+    .telegram-channel {
+      display: inline-block;
+      background: var(--primary-light);
+      padding: 12px 22px;
+      border-radius: 40px;
+      color: var(--dark);
+      text-decoration: none;
+      font-weight: 500;
+      transition: var(--transition);
+      border: 1px solid transparent;
+    }
+
+    .telegram-channel i {
+      margin-right: 8px;
+    }
+
+    .telegram-channel:hover {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Футер */
+    .footer {
+      text-align: center;
+      padding: 30px 0;
+      border-top: 1px solid rgba(180, 130, 130, 0.15);
+      color: var(--secondary);
+      font-size: 0.95rem;
+    }
+
+    /* Мобильное меню */
+    @media (max-width: 768px) {
+      h2 {
+        font-size: 2rem;
+      }
+      .header {
+        flex-wrap: wrap;
+      }
+      .nav {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+        padding: 25px 0 10px;
+      }
+      .nav.active {
+        display: flex;
+      }
+      .burger {
+        display: block;
+      }
+      .hero-content h1 {
+        font-size: 2.5rem;
+      }
+      .btn-outline {
+        margin-left: 0;
+        margin-top: 15px;
+      }
+      .gallery-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-img {
+        border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%;
+      }
+      .btn {
+        display: inline-block;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 0 18px;
+      }
+      .hero-content h1 {
+        font-size: 2rem;
+      }
+      .btn {
+        display: block;
+        text-align: center;
+        margin: 0 0 15px;
+      }
+      .btn-outline {
+        margin: 0;
+      }
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Placeholder изображения */
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #e6cfcd, #f3e1df);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #aa8282;
+      font-size: 1rem;
+      text-align: center;
+      padding: 20px;
+    }
+    .about-img .img-placeholder {
+      font-size: 1.2rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="header">
+      <div class="logo">Annkk<span>.Nails</span></div>
+      <button class="burger" id="burgerBtn"><i class="fas fa-bars"></i></button>
+      <nav class="nav" id="navMenu">
+        <a href="#home">Главная</a>
+        <a href="#services">Услуги</a>
+        <a href="#about">О мастере</a>
+        <a href="#gallery">Работы</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero секция -->
+  <section id="home">
+    <div class="container">
+      <div class="hero">
+        <div class="hero-content">
+          <h1>Аккуратный маникюр <i>для тебя</i></h1>
+          <p>Меня зовут Анна, мне 14 лет. Делаю маникюр с душой и по доступным ценам в с. Орда.</p>
+          <div>
+            <a href="https://t.me/ann_nk5" target="_blank" class="btn"><i class="fab fa-telegram-plane"></i> Написать в Telegram</a>
+            <a href="#services" class="btn btn-outline">Смотреть услуги</a>
+          </div>
+        </div>
+        <div class="hero-image">
+          <div class="img-placeholder">
+            <i class="fas fa-hand-sparkles" style="font-size: 5rem; opacity: 0.7;"></i>
+            <span style="display: block; margin-top: 15px;">🌸 твой идеальный маникюр</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Услуги (только три позиции) -->
+  <section id="services" class="services">
+    <div class="container">
+      <h2>Услуги и цены</h2>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-hand-holding-heart"></i></div>
+          <h3>Маникюр без покрытия</h3>
+          <div class="price">150 ₽</div>
+          <p class="service-desc">Гигиенический маникюр, форма, полировка, масло.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-shield-alt"></i></div>
+          <h3>Маникюр с укреплением</h3>
+          <div class="price">350 ₽</div>
+          <p class="service-desc">Обработка кутикулы + укрепление ногтевой пластины.</p>
+        </div>
+        <div class="service-card">
+          <div class="service-icon"><i class="fas fa-gem"></i></div>
+          <h3>Наращивание ногтей</h3>
+          <div class="price">550 ₽</div>
+          <p class="service-desc">Классическое наращивание гелем. Длина и форма на выбор.</p>
+        </div>
+      </div>
+      <p style="text-align: center; margin-top: 30px; color: var(--secondary);"><i class="fas fa-tag"></i> Первое посещение — скидка 10%.</p>
+    </div>
+  </section>
+
+  <!-- О мастере (Анна, 14 лет) -->
+  <section id="about" class="about">
+    <div class="container">
+      <h2>Обо мне</h2>
+      <div class="about-wrapper">
+        <div class="about-img">
+          <div class="img-placeholder">
+            <i class="fas fa-user-circle" style="font-size: 6rem;"></i>
+            <span style="display:block; margin-top:10px;">Анна, 14 лет</span>
+            <span style="font-size:0.9rem;">начинающий мастер</span>
+          </div>
+        </div>
+        <div class="about-text">
+          <h3>Привет! Я Анна</h3>
+          <p>Мне 14 лет, и я учусь делать маникюр уже больше года. Начала заниматься этим в прошлом году, а с 22 марта стала принимать первых клиентов. Я стараюсь, чтобы каждый маникюр был аккуратным, а атмосфера — уютной.</p>
+          <p>Работаю на качественных материалах и постоянно учусь новому. Буду рада видеть тебя у себя в гостях!</p>
+          <div class="signature">Annkk.Nails</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Галерея (упрощённая) -->
+  <section id="gallery" class="gallery">
+    <div class="container">
+      <h2>Мои работы</h2>
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <div class="img-placeholder"><i class="fas fa-palette fa-2x"></i> нежный дизайн</div>
+        </div>
+        <div class="gallery-item">
+          <div class="img-placeholder"><i class="fas fa-leaf fa-2x"></i> нюдовый маникюр</div>
+        </div>
+        <div class="gallery-item">
+          <div class="img-placeholder"><i class="fas fa-crown fa-2x"></i> укрепление</div>
+        </div>
+        <div class="gallery-item">
+          <div class="img-placeholder"><i class="fas fa-heart fa-2x"></i> наращивание</div>
+        </div>
+        <div class="gallery-item">
+          <div class="img-placeholder"><i class="fas fa-feather-alt fa-2x"></i> классика</div>
+        </div>
+        <div class="gallery-item">
+          <div class="img-placeholder"><i class="fas fa-star fa-2x"></i> френч</div>
+        </div>
+        <div class="gallery-item">
+          <div class="img-placeholder"><i class="fas fa-bolt fa-2x"></i> яркий акцент</div>
+        </div>
+        <div class="gallery-item">
+          <div class="img-placeholder"><i class="fas fa-cloud fa-2x"></i> минимализм</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Контакты (без формы) -->
+  <section id="contact" class="contact">
+    <div class="container">
+      <h2>Контакты</h2>
+      <div class="contact-container">
+        <div class="contact-info">
+          <div class="contact-item">
+            <i class="fas fa-map-pin"></i>
+            <span>с. Орда, ул. Цветочная, 6</span>
+          </div>
+          <div class="contact-item">
+            <i class="fas fa-phone-alt"></i>
+            <span><a href="tel:+79526486110" style="color: var(--text); text-decoration: none;">+7 952 648 6110</a></span>
+          </div>
+          <div class="contact-item">
+            <i class="far fa-clock"></i>
+            <span>Ежедневно 11:00 – 17:00</span>
+          </div>
+          
+          <div class="social-links">
+            <a href="https://t.me/ann_nk5" target="_blank" title="Написать в Telegram"><i class="fab fa-telegram-plane"></i></a>
+            <a href="tel:+79526486110" title="Позвонить"><i class="fas fa-phone-alt"></i></a>
+          </div>
+          
+          <div style="margin-top: 30px;">
+            <a href="https://t.me/+v5mMwa_PxJBmNWYy" target="_blank" class="telegram-channel">
+              <i class="fab fa-telegram"></i> Мой Telegram-канал
+            </a>
+            <p style="margin-top: 20px; color: var(--secondary); font-size: 0.95rem;">
+              <i class="fas fa-info-circle"></i> Запись через Telegram или по телефону.
+            </p>
+          </div>
+        </div>
+        <!-- Вторая колонка пустая или с приятной картинкой, но можно оставить просто контакты -->
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p></p>
+    <p style="margin-top: 10px; font-size: 0.9rem;"></p>
+  </div>
+</footer>
+
+<script>
+  (function() {
+    // Бургер-меню
+    const burger = document.getElementById('burgerBtn');
+    const nav = document.getElementById('navMenu');
+    if (burger && nav) {
+      burger.addEventListener('click', function() {
+        nav.classList.toggle('active');
+      });
+    }
+
+    // Плавный скролл
+    document.querySelectorAll('.nav a, .btn[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const href = this.getAttribute('href');
+        if (href && href.startsWith('#')) {
+          e.preventDefault();
+          const target = document.querySelector(href);
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth' });
+            if (nav.classList.contains('active')) {
+              nav.classList.remove('active');
+            }
+          }
+        }
+      });
+    });
+  })();
+</script>
+
+</body>
+</html>
